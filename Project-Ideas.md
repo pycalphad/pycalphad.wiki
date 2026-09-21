@@ -11,6 +11,7 @@ Before you invest significant effort in these or before opening a PR, please rea
 3. Migrate to C++ core. Needs a lot of thought about where the bindings boundary is to the Python bindings.
 4. Lower memory usage in `calculate` to not repack per-phase points arrays into a dense array. This may require working around or removing xarray which assumes dense blocks of memory for point grids. 
 5. For Python 3.15, investigate multithreading opportunities for parallelization at different levels of granularity. Some ideas: mapping across lines, Workspace across equilibria, calculate across phases (energy and moles kernel evaluation), minimizer across phases (filling and inverting phase matrices)
+6. For `hyperplane`, on each iteration, attempt to prune points that can never be on the lower convex hull to make subsequent iterations iterate through many fewer points.
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
