@@ -2,7 +2,7 @@ This page collects some potential ideas.
 These are more exploratory in nature and may or may not be fruitful and highly depend on implementation. 
 Before you invest significant effort in these or before opening a PR, please reach out to a PyCalphad maintainer.
 
-# Performance
+# Performance and Correctness
 
 1. Grid sampling (specifically evaluating the energy and moles kernels) and starting point (lower convex hull) determination scale linearly with system size and number of points. We want the lowest number of high quality points here. Two ideas:
     1. For cases where number of endmembers are much less than number of internal DOF, Halton sample in endmember space rather than DOF space
@@ -13,15 +13,35 @@ Before you invest significant effort in these or before opening a PR, please rea
 4. Lower memory usage in `calculate` to not repack per-phase points arrays into a dense array. This may require working around or removing xarray which assumes dense blocks of memory for point grids. 
 5. For Python 3.15, investigate multithreading opportunities for parallelization at different levels of granularity. Some ideas: mapping across lines, Workspace across equilibria, calculate across phases (energy and moles kernel evaluation), minimizer across phases (filling and inverting phase matrices)
 6. For `hyperplane`, on each iteration, attempt to prune points that can never be on the lower convex hull to make subsequent iterations iterate through many fewer points.
-
+7. Use buffer objects in the minimizer to store and pass around chunks of memory for the arrays
+8. Cache or otherwise setup `filter_phases` to not re-filter in multiple places in the code. Maybe irrelevant for `Workspace` assuming good invalidation.
+9. Refactor some tests to be less integration tests and split things up if they are explictly testing grid, starting point, or minimizer pathologies to have better unit tests. Maybe keep around integrated tests too so we can be sure there are no regressions. 
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
 2. Rework installation documentation to add `uv` as the main route.
-3. Introductory tutorial that picks a specific system and does an end to end study showing the most relevant features. Could be split up over several notebooks and would become the basis for workshop material.
+3. Introductory tutorial that picks a specific system and does an end to end study showing the most relevant features. Could be split up over several notebooks and would become the basis for workshop material. 
+    - Background-aware tutorials: The Keras docs have two versions: one for ML researchers and one for engineers: [https://keras.io/getting_started/](https://keras.io/getting_started/). This is similar to the "false beginners" concept, but the keras docs take it a step further by having background-aware tutorials, which is really cool. pycalphad could use
+		- tutorial for calphadians: sort of a quick-start and map of concepts from other softwares
+		- tutorial for materials scientists without calphad background: balance of “where to get databases” and “understanding correctness/extrapolations/models” and “how to interpret results”
+		- tutorial for ML/data scientists: lean more towards how to do lots of calculations quickly and export the results from xarray to something like Pandas, etc. for training
+		- it could also be good to have ach of those getting started guides link out to other relevant concepts. Both materials scientist generalists and ML/data scientists probably care about mass exporting data (e.g. for some design or ML task). 
 4. Example of how to parallelize PyCalphad over compositions. Threading preferred, dask/multiprocessing possible. tqdm / progress bars maybe.
 5. Hot loop solver example where `CompositionSet` objects are constructed on the fly. ESPEI-like pattern. We could also use something like this to store chemical potentials and composition sets in Scheil to be more dynamic for on-the-fly re-evaluation (and greatly reduce storage)
 6. CITATION.cff file
+7. Document Why pycalphad?"
+	- Tools for forward calculations: need to be able to do the calculations in automated, high-throughput fashion
+		- materials design needs
+		- High-throughput data generation for ML  
+	- API supporting development of research software 
+		- Build platforms for R&D on top: ESPEI (UQ), PDUQ (UP), PyPhaseField (PF), Kawin (KWN precipitation), Scheil
+		- Through the common API, enable support interoperability 
+	- Architecture designed to support scientific research
+		- Develop new models (thermochemical and thermo physical properties)
+		- platform to incorporate and innovate in numerical methods
+	- Pedagogical: 
+		- by being free (gratis) it is accessible to a broad research community
+		- by being open, it can be inspected and understood
 
 ## Examples 
 1. PCT curves
@@ -36,3 +56,9 @@ Before you invest significant effort in these or before opening a PR, please rea
 3. `Workspace`-level API support for fixed phase conditions
 4. Use adjoint method for Jansson derivatives with respect to model parameters (as `Database.symbols` - which ESPEI gradients currently hacks in via defining all parameter symbols as `v.IndependentPotential` objects [see here](https://github.com/PhasesResearchLab/ESPEI/pull/268/changes#diff-a270a8522e453690164cabe8cf7eee84800146b529b1b89c36aa99d34a57063e))
 5. Mapping monovariant lines for liquidus projections
+6. Better support for conditions like activity and reference states in conditions or enthalpy as condition
+7. Formalize a `ModelProtocol` 
+8. Ensure sampling across the disordered line for partitioned model phases
+9. For 1.0, re-evaluate the names for `calculate`, etc. 
+10. Paraequilibrium, orthoequilibrium, Scheil with fast-diffusers
+
