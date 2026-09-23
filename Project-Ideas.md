@@ -5,9 +5,8 @@ Before you invest significant effort in these or before opening a PR, please rea
 # Performance and Correctness
 
 1. Grid sampling (specifically evaluating the energy and moles kernels) and starting point (lower convex hull) determination scale linearly with system size and number of points. We want the lowest number of high quality points here. Two ideas:
-    1. For cases where number of endmembers are much less than number of internal DOF, Halton sample in endmember space rather than DOF space
-    2. Reduce endmember pair grid point density independently of random Halton grid
-    3. If the Gibbs energy of a phase can be provably convex (e.g. 1 sublattice ideal phases), reduce sampling to endmembers only and ensure one gets in the minimizer starting point since they are trivially optimized.
+    1. Reduce endmember pair grid point density independently of random Halton grid
+    2. If the Gibbs energy of a phase can be provably convex (e.g. 1 sublattice ideal phases), reduce sampling to endmembers only and ensure one gets in the minimizer starting point since they are trivially optimized.
 2. Try lower precision floats in places where we're memory limited (energy and composition kernels, hot loop of `hyperplane`). Then we can use full precision for solver since that's where the answers matter.
 3. Migrate to C++ core. Needs a lot of thought about where the bindings boundary is to the Python bindings.
 4. Lower memory usage in `calculate` to not repack per-phase points arrays into a dense array. This may require working around or removing xarray which assumes dense blocks of memory for point grids. 
