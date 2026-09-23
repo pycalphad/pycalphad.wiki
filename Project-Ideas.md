@@ -8,7 +8,7 @@ Before you invest significant effort in these or before opening a PR, please rea
     1. Reduce endmember pair grid point density independently of random Halton grid
     2. If the Gibbs energy of a phase can be provably convex (e.g. 1 sublattice ideal phases), reduce sampling to endmembers only and ensure one gets in the minimizer starting point since they are trivially optimized.
 2. Try lower precision floats in places where we're memory limited (energy and composition kernels, hot loop of `hyperplane`). Then we can use full precision for solver since that's where the answers matter.
-3. Migrate to C++ core. Needs a lot of thought about where the bindings boundary is to the Python bindings.
+3. Migrate to C++ core. I expect this needs a lot of thought about where the bindings boundary is to the Python bindings. The core should be able to stand alone as a binary so we can have a Python-free, C++ only library that can be integrated into other codes, like multiphysics codes.
 4. Lower memory usage in `calculate` to not repack per-phase points arrays into a dense array. This may require working around or removing xarray which assumes dense blocks of memory for point grids. 
 5. For Python 3.15, investigate multithreading opportunities for parallelization at different levels of granularity. Some ideas: mapping across lines, Workspace across equilibria, calculate across phases (energy and moles kernel evaluation), minimizer across phases (filling and inverting phase matrices)
 6. For `hyperplane`, on each iteration, attempt to prune points that can never be on the lower convex hull to make subsequent iterations iterate through many fewer points.
