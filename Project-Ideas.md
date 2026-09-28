@@ -15,11 +15,16 @@ Before you invest significant effort in these or before opening a PR, please rea
 7. Use buffer objects in the minimizer to store and pass around chunks of memory for the arrays
 8. Cache or otherwise setup `filter_phases` to not re-filter in multiple places in the code. Maybe irrelevant for `Workspace` assuming good invalidation.
 9. Refactor some tests to be less integration tests and split things up if they are explictly testing grid, starting point, or minimizer pathologies to have better unit tests. Maybe keep around integrated tests too so we can be sure there are no regressions. 
+10. Symbolically inverse phase matrices
+11. Use Lindwall Al-Fe-O database as feature database for ionic liquid. Also use for DAT tests
+12. Support Jansson derivative factorization API that can do one shot-parameter gradients
+13. Allow symbols overrides to be a separate API input to PhaseRecord callables to keep derivatives small and useful per task (e.g. use only state variable derivatives during minimization and only parameter derivatives for Jansson calculations)
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
 2. Rework installation documentation to add `uv` as the main route.
 3. Introductory tutorial that picks a specific system and does an end to end study showing the most relevant features. Could be split up over several notebooks and would become the basis for workshop material. 
+    - Unary G-T `calculate`, then unary `G-T` equilibrium, enthalpy change
     - Background-aware tutorials: The Keras docs have two versions: one for ML researchers and one for engineers: [https://keras.io/getting_started/](https://keras.io/getting_started/). This is similar to the "false beginners" concept, but the keras docs take it a step further by having background-aware tutorials, which is really cool. pycalphad could use
 		- tutorial for calphadians: sort of a quick-start and map of concepts from other softwares
 		- tutorial for materials scientists without calphad background: balance of “where to get databases” and “understanding correctness/extrapolations/models” and “how to interpret results”
@@ -41,6 +46,7 @@ Before you invest significant effort in these or before opening a PR, please rea
 	- Pedagogical: 
 		- by being free (gratis) it is accessible to a broad research community
 		- by being open, it can be inspected and understood
+8. Pedagogical docs for the binary equilibrium route: G-X curves to grid to starting_point to solve (animated)
 
 ## Examples 
 1. PCT curves
