@@ -48,6 +48,7 @@ Before you invest significant effort in these or before opening a PR, please rea
 		- by being free (gratis) it is accessible to a broad research community
 		- by being open, it can be inspected and understood
 8. Pedagogical docs for the binary equilibrium route: G-X curves to grid to starting_point to solve (animated)
+9. Documented table about covering things can be used with `Workspace.get`
 
 ## Examples 
 1. PCT curves
@@ -60,7 +61,7 @@ Before you invest significant effort in these or before opening a PR, please rea
 1. Drop xarray as a required dependence. Possible we can make it optional. But it might be better to just not loop. 
 2. Support adding solution points to an internal memory cache for warm grid/solve starts (similar to how `scheil` does it). Potential risk in that the code becomes non-idempotent and harder to debug because solves become path-history dependent. 
 3. `Workspace`-level API support for fixed phase conditions
-4. Use adjoint method for Jansson derivatives with respect to model parameters (as `Database.symbols` - which ESPEI gradients currently hacks in via defining all parameter symbols as `v.IndependentPotential` objects [see here](https://github.com/PhasesResearchLab/ESPEI/pull/268/changes#diff-a270a8522e453690164cabe8cf7eee84800146b529b1b89c36aa99d34a57063e))
+4. Use sensitivity matrix for Jansson derivatives with respect to model parameters (as `Database.symbols` - which ESPEI gradients currently hacks in via defining all parameter symbols as `v.IndependentPotential` objects [see here](https://github.com/PhasesResearchLab/ESPEI/pull/268/changes#diff-a270a8522e453690164cabe8cf7eee84800146b529b1b89c36aa99d34a57063e))
 5. Mapping monovariant lines for liquidus projections
 6. Better support for conditions like activity and reference states in conditions or enthalpy as condition
 7. Formalize a `ModelProtocol` 
