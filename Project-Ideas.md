@@ -49,6 +49,7 @@ Before you invest significant effort in these or before opening a PR, please rea
 		- by being open, it can be inspected and understood
 8. Pedagogical docs for the binary equilibrium route: G-X curves to grid to starting_point to solve (animated)
 9. Documented table about covering things can be used with `Workspace.get`
+10. "Tools using PyCalphad" docs - "officially" supported by PyCalphad maintainers vs. community tools
 
 ## Examples 
 1. PCT curves
