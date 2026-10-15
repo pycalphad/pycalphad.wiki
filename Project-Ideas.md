@@ -20,7 +20,6 @@ Before you invest significant effort in these or before opening a PR, please rea
 12. Support Jansson derivative factorization API that can do one shot-parameter gradients
 13. Allow symbols overrides to be a separate API input to PhaseRecord callables to keep derivatives small and useful per task (e.g. use only state variable derivatives during minimization and only parameter derivatives for Jansson calculations)
 14. tune `rcond` in LAPACK to better handle singular values. Might help give more reasonable results, but also be less strict?
-15. do symbolic inversion of the phase matrix and put the callable on a `PhaseRecord`
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
