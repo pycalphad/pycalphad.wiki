@@ -74,4 +74,4 @@ Before you invest significant effort in these or before opening a PR, please rea
 8. Ensure sampling across the disordered line for partitioned model phases
 9. For 1.0, re-evaluate the names for `calculate`, etc. 
 10. Paraequilibrium, orthoequilibrium, Scheil with fast-diffusers
-11. [[EquilibriumResult API|Idea-for-internal-CompositionSet-API]] helping to make `CompositionSets` more first-class objects (replaces xarray from #1)
+11. [[EquilibriumResult API]] to make `CompositionSets` more first-class objects (replaces xarray from #1)
