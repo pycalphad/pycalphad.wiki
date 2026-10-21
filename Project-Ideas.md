@@ -21,6 +21,10 @@ Before you invest significant effort in these or before opening a PR, please rea
 12. Support Jansson derivative factorization API that can do one shot-parameter gradients
 13. Allow symbols overrides to be a separate API input to PhaseRecord callables to keep derivatives small and useful per task (e.g. use only state variable derivatives during minimization and only parameter derivatives for Jansson calculations)
 14. tune `rcond` in LAPACK to better handle singular values. Might help give more reasonable results, but also be less strict?
+15. Mapping fixes: 
+    - `ZPFState` line endings should have `REACHED_LIMIT`. `FAILED` when we find a metastable shouldn't happen (finding metastable should mean backtracking - this should not be a valid end state - we should always end at a global minimum stable end point and one of the types of ending geometries)
+    - in `TielineStrategy` when the opposite-direction twin of a starting point can still map the other side of a line
+    - duplicate lines: FCC_4SL and FCC_A1 labeling, Short overlaps under 0.25 steps. ternary duplicates
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
