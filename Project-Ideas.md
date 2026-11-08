@@ -25,6 +25,7 @@ Before you invest significant effort in these or before opening a PR, please rea
     - `ZPFState` line endings should have `REACHED_LIMIT`. `FAILED` when we find a metastable shouldn't happen (finding metastable should mean backtracking - this should not be a valid end state - we should always end at a global minimum stable end point and one of the types of ending geometries)
     - in `TielineStrategy` when the opposite-direction twin of a starting point can still map the other side of a line
     - duplicate lines: FCC_4SL and FCC_A1 labeling, Short overlaps under 0.25 steps. ternary duplicates
+16. Should phase names be allowed to be abbreviated and then expanded? See binary collection CeO-08Dju for example
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
