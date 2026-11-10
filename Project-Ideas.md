@@ -76,3 +76,6 @@ Before you invest significant effort in these or before opening a PR, please rea
 9. For 1.0, re-evaluate the names for `calculate`, etc. 
 10. Paraequilibrium, orthoequilibrium, Scheil with fast-diffusers
 11. [[EquilibriumResult API]] to make `CompositionSets` more first-class objects (replaces xarray from #1)
+
+# Maintenance
+1. Switch to a more modern build system like scikit-core-build or meson
