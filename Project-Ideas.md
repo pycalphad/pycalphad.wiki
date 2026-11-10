@@ -78,4 +78,4 @@ Before you invest significant effort in these or before opening a PR, please rea
 11. [[EquilibriumResult API]] to make `CompositionSets` more first-class objects (replaces xarray from #1)
 
 # Maintenance
-1. Switch to a more modern build system like scikit-core-build or meson
+1. Switch to a more modern build system like scikit-build-core or meson
