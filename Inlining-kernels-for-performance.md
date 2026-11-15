@@ -1,0 +1,5 @@
+Scott Peters has shown that if you codegen the energy and moles kernels (the objective and derivatives) and inline them when you compile the minimizer code you can get some substantial speedups. This could be a good technique for use cases requiring extreme performance like multi-physics coupling, but it's probably an offshoot of PyCalphad, rather than anything we'd do in the code today. 
+
+Maybe there are other ways to do it, but I don't want to trade away the dynamic behavior in being able to have any symbolically defined `Model` that is the ethos of PyCalphad.
+
+I could accept something if it's entirely transparently to the user by just providing a flag up front like `Workspace(..., RECOMPILE_MINIMIZER=True)`, it could be in scope. The `RECOMPILE_MINIMIZER` flag would mean that the `Workspace` essentially is frozen can't change the database, set of components, add new phases. Computed properties might need to be declared up front since all `PhaseRecordFactory` codegen products would have to be produced up front to be inlined.
