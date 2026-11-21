@@ -27,6 +27,9 @@ Before you invest significant effort in these or before opening a PR, please rea
     - duplicate lines: FCC_4SL and FCC_A1 labeling, Short overlaps under 0.25 steps. ternary duplicates
 16. Should phase names be allowed to be abbreviated and then expanded? See binary collection CeO-08Dju for example
 17. [[Inlining kernels for performance]]
+18. Use one compiled function for G, grad, and Hessian. The minimizer calls them all back-to-back and benefit from CSE. A LLM-implemented prototype benchmark reported 20-46% faster than three separate calls. 
+19. (TTFE) Stop repeating and don't compile stuff we don't use
+20. Hessians are symmetric and can be computed via mirroring the upper triangle. Halves the time to do the differentiation, much smaller gains on call time (due to simple expressions and CSE).
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
