@@ -34,7 +34,7 @@ Before you invest significant effort in these or before opening a PR, please rea
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
-2. Rework installation documentation to add `uv` as the main route.
+2. ~~Rework installation documentation to add `uv` as the main route.~~
 3. Introductory tutorial that picks a specific system and does an end to end study showing the most relevant features. Could be split up over several notebooks and would become the basis for workshop material. 
     - Unary G-T `calculate`, then unary `G-T` equilibrium, enthalpy change
     - Background-aware tutorials: The Keras docs have two versions: one for ML researchers and one for engineers: [https://keras.io/getting_started/](https://keras.io/getting_started/). This is similar to the "false beginners" concept, but the keras docs take it a step further by having background-aware tutorials, which is really cool. pycalphad could use
