@@ -29,7 +29,8 @@ Before you invest significant effort in these or before opening a PR, please rea
 17. [[Inlining kernels for performance]]
 18. Use one compiled function for G, grad, and Hessian. The minimizer calls them all back-to-back and benefit from CSE. A LLM-implemented prototype benchmark reported 20-46% faster than three separate calls. 
 19. (TTFE) Stop repeating and don't compile stuff we don't use
-20. Hessians are symmetric and can be computed via mirroring the upper triangle. Halves the time to do the differentiation, much smaller gains on call time (due to simple expressions and CSE).
+20. ~~Hessians are symmetric and can be computed via mirroring the upper triangle. Halves the time to do the differentiation, much smaller gains on call time (due to simple expressions and CSE).~~ [#782](https://github.com/pycalphad/pycalphad/pull/782)
+21. Better re-use of the grid. The energies need to change usually only on changes in potentials (T, P). Compositions usually don't ever need to change as long as the chemical system and pdens stay the same. This is provable by checking which state variables the expressions depend on. One way to do this would be to add grid as a `TypedField` on `Workspace` and update the composition and energy grid as the `Workspace` conditions change. It's a bit clumsy because the `LightDataset` you get back from `calculate` does not make it very easy to update different parts of the dataset independently - we probably need a better mechanism for grid storage
 
 # Documentation
 1. “How to update PyCalphad” as part of the install documentation
