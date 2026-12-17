@@ -17,7 +17,7 @@ Before you invest significant effort in these or before opening a PR, please rea
 8. Cache or otherwise setup `filter_phases` to not re-filter in multiple places in the code. Maybe irrelevant for `Workspace` assuming good invalidation.
 9. Refactor some tests to be less integration tests and split things up if they are explictly testing grid, starting point, or minimizer pathologies to have better unit tests. Maybe keep around integrated tests too so we can be sure there are no regressions. 
 10. ~~Symbolically inverse phase matrices~~ this doesn't improve accuracy and the symbolic expressions blow up, so it's not worth it. The inversion isn’t a big part of the solver runtime anyway.
-11. Use Lindwall Al-Fe-O database as feature database for ionic liquid. Also use for DAT tests
+11. ~~Use Lindwall Al-Fe-O database as feature database for ionic liquid. Also use for DAT tests~~ done in [#800](https://github.com/pycalphad/pycalphad/pull/800)
 12. Support Jansson derivative factorization API that can do one shot-parameter gradients
 13. Allow symbols overrides to be a separate API input to PhaseRecord callables to keep derivatives small and useful per task (e.g. use only state variable derivatives during minimization and only parameter derivatives for Jansson calculations)
 14. tune `rcond` in LAPACK to better handle singular values. Might help give more reasonable results, but also be less strict?
